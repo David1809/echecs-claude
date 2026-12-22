@@ -1,0 +1,12 @@
+{
+  "id": "/echecs-claude/", "start_url": "./?appli", "scope": "./", "lang": "fr",
+  "name": "Échecs avec Claude", "short_name": "Échecs Claude",
+  "description": "Ta partie d'échecs et tes problèmes, expliqués par Claude.",
+  "display": "standalone", "orientation": "portrait",
+  "background_color": "#eef2f7", "theme_color": "#eef2f7",
+  "icons": [
+    { "src": "icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icone-pleine-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

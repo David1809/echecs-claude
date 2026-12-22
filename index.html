@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Échecs avec Claude</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#eef2f7">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<script>
+// Ouverte depuis son icône, l'appli va droit à la page d'échecs dans claude.ai : Claude y passe par l'abonnement.
+const PAGE = 'https://claude.ai/artifact/7LBWwXc8SzbaA9sAKHRjak'
+if (matchMedia('(display-mode: standalone)').matches || new URLSearchParams(location.search).has('appli')) location.replace(PAGE)
+let invite
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); invite = e; document.body?.classList.add('pret') })
+addEventListener('appinstalled', () => document.body.classList.add('fini'))
+</script>
+<style>
+body { margin: 0; min-height: 100dvh; display: grid; place-content: center; justify-items: center; gap: 14px; padding: 24px; box-sizing: border-box; background: #eef2f7; color: #232d3d; font: 17px/1.5 system-ui, sans-serif; text-align: center; }
+img { width: 104px; height: 104px; margin-bottom: 6px; }
+h1 { margin: 0; font: 400 34px/1.1 'Noto Serif', Georgia, serif; }
+p { margin: 0; max-width: 21em; color: #5c6980; }
+button { display: none; margin-top: 12px; min-height: 52px; padding: 0 36px; border: 0; border-radius: 26px; background: #456799; color: #fff; font: 600 17px system-ui, sans-serif; }
+.pret:not(.fini) button { display: block; } .pret #menu { display: none; }
+#fini { display: none; } .fini #fini { display: block; } .fini #menu { display: none; }
+</style>
+</head>
+<body>
+<img src="icone-192.png" alt="">
+<h1>Échecs avec Claude</h1>
+<p>Joue et résous des problèmes, Claude t'explique tout.</p>
+<button id="installer">Installer</button>
+<p id="menu">Dans Chrome, ouvre le menu ⋮, puis « Installer l'application » ou « Ajouter à l'écran d'accueil ».</p>
+<p id="fini">C'est installé. Ouvre « Échecs Claude » depuis tes applications.</p>
+<script>
+if (invite) document.body.classList.add('pret')
+document.getElementById('installer').onclick = async () => { await invite?.prompt(); invite = null; document.body.classList.remove('pret') }
+</script>
+</body>
+</html>
